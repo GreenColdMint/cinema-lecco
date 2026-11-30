@@ -179,6 +179,7 @@ footer a{color:inherit}
 .callabel{font-weight:700;font-stretch:85%;font-size:19px;min-width:0;flex:0 1 auto;text-align:center;padding:0 4px}
 .chip.mini{min-height:36px;padding:4px 12px;font-size:14px;margin-left:auto}
 .calbody{display:flex;flex-direction:column;gap:18px}
+.mtitle{font-stretch:85%;font-size:19px;margin:0 0 8px}
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .sd{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12px;color:var(--muted)}
 .sd b{font-size:18px;color:var(--fg)}.sd i{font-style:normal;font-size:11px}
@@ -461,8 +462,8 @@ const dayStrip = all => {
   return `<div class="strip">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(m, i); const n = new Set(all.filter(sh => sh.d === d).map(sh => sh.f)).size; const past = d < TODAY;
     return `<button class="sd${d === state.at ? " sel" : ""}${d === TODAY ? " today" : ""}" data-day="${d}" ${past ? "disabled" : ""} aria-pressed="${d === state.at}"><span>${cap(parseD(d).toLocaleDateString("it-IT", { weekday: "short" }).slice(0, 3))}</span><b>${parseD(d).getDate()}</b><i>${n ? n + " film" : "–"}</i></button>`; }).join("")}</div>`;
 };
-const monthGrid = all => {
-  const first = parseD(monthStart(state.at)), y = first.getFullYear(), mo = first.getMonth();
+const monthGrid = (all, at = state.at, title = "") => {
+  const first = parseD(monthStart(at)), y = first.getFullYear(), mo = first.getMonth();
   const days = new Date(y, mo + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
   const cells = [];
   for (let i = 0; i < lead; i++) cells.push('<span class="mc empty"></span>');
@@ -470,7 +471,7 @@ const monthGrid = all => {
     const d = iso(new Date(y, mo, g)); const n = new Set(all.filter(sh => sh.d === d).map(sh => sh.f)).size; const past = d < TODAY;
     cells.push(`<button class="mc${n ? " has" : ""}${d === TODAY ? " today" : ""}" data-day="${d}" ${past || !n ? "disabled" : ""} aria-label="${dayLabel(d)}: ${n ? n + " film" : "nessun film"}"><b>${g}</b>${n ? `<i>${n} film</i>` : ""}</button>`);
   }
-  return `<div class="month"><div class="mh">${["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"].map(x => `<span>${x}</span>`).join("")}</div><div class="mg">${cells.join("")}</div><p class="meta" style="margin:8px 0 0">Tocca un giorno per vedere i film.</p></div>`;
+  return `<div class="month">${title ? `<h2 class="mtitle">${title}</h2>` : ""}<div class="mh">${["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"].map(x => `<span>${x}</span>`).join("")}</div><div class="mg">${cells.join("")}</div></div>`;
 };
 const emptyCal = () => `<div class="empty">Nessuna proiezione nota in questo periodo. Di solito i cinema pubblicano gli orari una settimana alla volta.</div>`;
 const calendarView = () => {
@@ -488,6 +489,9 @@ const calendarView = () => {
     if (und.length) body += `<div class="day"><h2>Giorno non indicato</h2><p class="meta" style="margin:-4px 0 8px">Queste sale pubblicano solo gli orari "di oggi". Meglio chiamare prima di andare.</p><div class="list">${groupByFilm(und).map(filmCard).join("")}</div></div>`;
   } else {
     body = monthGrid(all);
+    const last = new Date(+TODAY.slice(0, 4), +TODAY.slice(5, 7), 0).getDate();
+    if (state.at.slice(0, 7) === TODAY.slice(0, 7) && last - +TODAY.slice(8) < 7) { const nx = addMonths(TODAY, 1); body += monthGrid(all, nx, cap(parseD(nx).toLocaleDateString("it-IT", { month: "long", year: "numeric" }))); }
+    body += '<p class="meta" style="margin:0">Tocca un giorno per vedere i film.</p>';
   }
   return calBar() + `<div class="calbody">${body}</div>`;
 };
