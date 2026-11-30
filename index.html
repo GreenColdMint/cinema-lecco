@@ -67,9 +67,9 @@ button,select{font:inherit;color:inherit}
 .galnav .ib{border:1px solid var(--line);border-radius:99px;color:var(--fg)}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
 .gal:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
-.fc{all:unset;cursor:pointer;flex:0 0 clamp(120px,34vw,150px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.fc{all:unset;cursor:pointer;flex:0 0 150px;width:150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 .fc:focus-visible .po{outline:3px solid var(--accent);outline-offset:2px}
-.po{position:relative;aspect-ratio:2/3;max-height:225px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.po{position:relative;width:150px;height:225px;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .po > svg{position:absolute;inset:0;width:100%;height:100%}
 .po > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .po.has-img .pt{display:none}.fc .fn{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
