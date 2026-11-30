@@ -361,7 +361,10 @@ window.CINEMA_DATA = {
    "syn": "L'esordio folgorante di Marco Bellocchio: in una famiglia borghese che si sta sgretolando, un giovane pieno di rabbia decide di liberarsi dei suoi. Un film feroce sulla ribellione giovanile, che sconvolse il pubblico del 1965.",
    "lb": 3.85,
    "slug": "fists-in-the-pocket",
-   "fest": []
+   "fest": [],
+   "poster": "/mbVUPNlydwt39zBKCwBKdZT15BP.jpg",
+   "backdrop": "/l6lpFI2qimWC0ra2s3WBQm9Zylx.jpg",
+   "tmdb": 46591
   },
   "hen": {
    "t": "Hen – Storia di una gallina",
@@ -380,7 +383,10 @@ window.CINEMA_DATA = {
      "t": "Menzione d'onore",
      "win": true
     }
-   ]
+   ],
+   "poster": "/6VAHRoUQLfNXG8mYz3NVgT0ADFd.jpg",
+   "backdrop": "/ii2Ox8CZeZ4yifffFLsR9Rp0kfR.jpg",
+   "tmdb": 1382513
   },
   "beavers": {
    "t": "Hundreds of Beavers",
@@ -393,7 +399,10 @@ window.CINEMA_DATA = {
    "syn": "Commedia quasi muta in bianco e nero: nel gelo dell'Ottocento un venditore di sidro diventa cacciatore e sfida un esercito di castori. Slapstick a raffica tra Charlie Chaplin, Willy il Coyote e i videogiochi anni '80, diventato un film di culto indipendente.",
    "lb": 4.14,
    "slug": "hundreds-of-beavers",
-   "fest": []
+   "fest": [],
+   "poster": "/nzlX2HHligtTE4d39VneaSmoOQp.jpg",
+   "backdrop": "/krN2V7leYVBp6dOLzP11sM44eNb.jpg",
+   "tmdb": 1019939
   }
  },
  "SHOWS": [
