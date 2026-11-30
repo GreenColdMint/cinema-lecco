@@ -414,7 +414,7 @@ const filmCard = g => {
   g.shows.forEach(sh => (bySala[sh.s] = bySala[sh.s] || []).push(sh));
   const ranked = Object.entries(bySala).sort(rankSala);
   const [s, arr] = ranked[0];
-  const rows = `<div class="slot"><span class="times">${arr.map(sh => { const i = SHOWS.indexOf(sh); return `<button class="tchip${openMenu === i ? " on" : ""}" data-show="${i}" aria-haspopup="menu" aria-expanded="${openMenu === i}" aria-label="Ore ${esc(sh.t)} al ${esc(hallTxt(SALE[s]))}: calendario e condivisione">${esc(sh.t)}</button>`; }).join("")}</span><span class="chall">${esc(hallTxt(SALE[s]))}${arr.some(isVO) ? ' <span class="b vo">Lingua originale</span>' : ""}</span></div>${ranked.length > 1 ? `<button class="also" data-film="${g.f}">+ ${ranked.length - 1 === 1 ? "anche in un'altra sala" : "anche in altre " + (ranked.length - 1) + " sale"}</button>` : ""}`;
+  const rows = `<div class="slot"><span class="times">${arr.map(sh => { const i = SHOWS.indexOf(sh); return `<button class="tchip${openMenu === i ? " on" : ""}" data-show="${i}" aria-haspopup="menu" aria-expanded="${openMenu === i}" aria-label="Ore ${esc(sh.t)} al ${esc(hallTxt(SALE[s]))}: calendario e condivisione">${esc(sh.t)}</button>`; }).join("")}</span><span class="chall">${esc(hallTxt(SALE[s]))}${arr.some(isVO) ? ' <span class="b vo">Lingua originale</span>' : ""}</span></div>${ranked.length > 1 ? `<button class="also" data-film="${g.f}">in ${ranked.length} sale</button>` : ""}`;
   const warn = g.shows.find(sh => !sh.d || (sh.tags || []).includes("chk"));
   const note = g.shows.map(sh => sh.note).filter(Boolean)[0];
   const open = g.shows.find(sh => SHOWS.indexOf(sh) === openMenu);
