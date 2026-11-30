@@ -1,0 +1,539 @@
+/* Dati della settimana: aggiornati ogni lunedì */
+window.CINEMA_DATA = {
+ "weekLabel": "lunedì 30 novembre – domenica 6 dicembre 2026",
+ "updated": "lunedì 30 novembre 2026",
+ "ratingsDate": "30 novembre 2026",
+ "note": "Il weekend (4–6 dicembre) per ora è stato pubblicato solo da Galbiate e Merate.",
+ "noneFound": [
+  {
+   "place": "Lecco",
+   "text": "Nuovo Mignon, Capitol, Marconi, Cenacolo Francescano."
+  },
+  {
+   "place": "Valmadrera",
+   "text": "Artesfera (dati fermi a ottobre)."
+  },
+  {
+   "place": "Altri comuni",
+   "text": "San Zeno di Olgiate Molgora, Bellano, Lomagna. Per Erba, Mandello, Oggiono e la Valsassina non è stata trovata nessuna programmazione online."
+  }
+ ],
+ "WEEK_START": "2026-11-30",
+ "DAYS": [
+  [
+   "2026-11-30",
+   "Lunedì 30 novembre"
+  ],
+  [
+   "2026-12-01",
+   "Martedì 1 dicembre"
+  ],
+  [
+   "2026-12-02",
+   "Mercoledì 2 dicembre"
+  ],
+  [
+   "2026-12-03",
+   "Giovedì 3 dicembre"
+  ],
+  [
+   "2026-12-04",
+   "Venerdì 4 dicembre"
+  ],
+  [
+   "2026-12-05",
+   "Sabato 5 dicembre"
+  ],
+  [
+   "2026-12-06",
+   "Domenica 6 dicembre"
+  ]
+ ],
+ "RELEASES": {
+  "2026-12-03": "Escono oggi in Italia: Succederà questa notte (Moretti), Spider-Man: Brand New Day, Butterfly Jam, Violent Night 2, Il Re dei Re; tornano in sala Shrek e Kiki. Non ancora in programma in zona."
+ },
+ "SALE": {
+  "aq": {
+   "url": "https://www.aquilonelecco.it/",
+   "n": "Nuovo Aquilone",
+   "town": "Lecco",
+   "km": 0,
+   "min": 5,
+   "q": "Nuovo Aquilone Cinema Teatro, via Parini 16, Lecco",
+   "c": "--aq"
+  },
+  "ti": {
+   "url": "https://www.teatroinvito.it/portfolio-item/cineminimo/",
+   "n": "Spazio Teatro Invito",
+   "town": "Lecco",
+   "km": 0,
+   "min": 5,
+   "q": "Spazio Teatro Invito, via Ugo Foscolo 42, Lecco",
+   "c": "--ti",
+   "price": "€5 (ridotto €4)"
+  },
+  "pa": {
+   "url": "https://ticket.cinemapalladium.com/programmazione",
+   "n": "Palladium",
+   "town": "Lecco",
+   "km": 0,
+   "min": 5,
+   "q": "Cinema Palladium Lecco",
+   "c": "--pa",
+   "price": "€5–7"
+  },
+  "ca": {
+   "url": "https://www.comingsoon.it/cinema/lecco/cinema-auditorium-calolziocorte/6217/",
+   "n": "Auditorium",
+   "town": "Calolziocorte",
+   "km": 9,
+   "min": 15,
+   "q": "Auditorium Calolziocorte",
+   "c": "--ca",
+   "price": "€6"
+  },
+  "ga": {
+   "url": "https://www.cferrari.it/programmazione/",
+   "n": "Cineteatro Cardinal Ferrari",
+   "town": "Galbiate",
+   "km": 6,
+   "min": 12,
+   "q": "Cineteatro Cardinal Ferrari Galbiate",
+   "c": "--ga",
+   "price": "€7 (ridotto €5–6)"
+  },
+  "ol": {
+   "url": "https://www.cinemateatrojolly.it/cinema",
+   "n": "Cinema Teatro Jolly",
+   "town": "Olginate",
+   "km": 9,
+   "min": 15,
+   "q": "Cinema Jolly Olginate",
+   "c": "--ol"
+  },
+  "me": {
+   "url": "https://cineteatro.chiesadimerate.it/",
+   "n": "Cineteatro Manzoni",
+   "town": "Merate",
+   "km": 17,
+   "min": 25,
+   "q": "Cineteatro Manzoni Merate",
+   "c": "--me"
+  },
+  "cs": {
+   "url": "https://www.auditoriumcasatenovo.com/",
+   "n": "Auditorium",
+   "town": "Casatenovo",
+   "km": 19,
+   "min": 25,
+   "q": "Auditorium Casatenovo",
+   "c": "--cs",
+   "price": "€5"
+  }
+ },
+ "FILMS": {
+  "sheep": {
+   "t": "Sheep in the Box",
+   "g": "Drammatico",
+   "dur": 126,
+   "dir": "Hirokazu Kore-eda",
+   "cast": "",
+   "paese": "Giappone 2026",
+   "syn": "In un Giappone di un futuro vicino, Otone fa l'architetta ed è sposata con Kensuke, che gestisce un'impresa edile. Un dramma familiare con un tocco di fantascienza, dal regista di Un affare di famiglia.",
+   "lb": 2.97,
+   "slug": "sheep-in-the-box",
+   "fest": [
+    {
+     "e": "Cannes 2026",
+     "t": "In concorso"
+    }
+   ]
+  },
+  "whn": {
+   "t": "Wild Horse Nine",
+   "g": "Commedia nera",
+   "dur": 118,
+   "dir": "Martin McDonagh",
+   "cast": "Sam Rockwell, John Malkovich, Steve Buscemi, Parker Posey",
+   "paese": "USA/UK 2026",
+   "syn": "Cile, 1973, poco prima del colpo di Stato. Due agenti della CIA vengono spediti da Santiago all'Isola di Pasqua. Lì uno dei due fa amicizia con due studenti ribelli, e la missione va fuori controllo. Dal regista di Tre manifesti a Ebbing, Missouri.",
+   "lb": 4.14,
+   "slug": "wild-horse-nine",
+   "fest": [
+    {
+     "e": "Venezia 2026",
+     "t": "In concorso"
+    },
+    {
+     "e": "Toronto 2026",
+     "t": "Selezione ufficiale"
+    }
+   ]
+  },
+  "sedomani": {
+   "t": "Se domani non torno",
+   "g": "Drammatico",
+   "dur": null,
+   "dir": "Paola Randi",
+   "cast": "Filippo Timi, Tecla Bossi",
+   "paese": "Italia 2026",
+   "uscita": "2026-11-05",
+   "syn": "La storia vera della famiglia di Giulia Cecchettin: il papà Gino, i fratelli Elena e Davide, e i giorni del novembre 2023 in cui Giulia, a un passo dalla laurea, scompare.",
+   "lb": 3.53,
+   "slug": "se-domani-non-torno",
+   "fest": [
+    {
+     "e": "Festa del Cinema di Roma 2026",
+     "t": "Alice nella città"
+    },
+    {
+     "e": "Giffoni 2026",
+     "t": "Anteprima"
+    }
+   ]
+  },
+  "terapia": {
+   "t": "Terapia di famiglia",
+   "g": "Commedia",
+   "dur": 91,
+   "dir": "Arnaud Lemort",
+   "cast": "Christian Clavier, Baptiste Lecaplain",
+   "paese": "Francia/Belgio 2024",
+   "uscita": "2026-02-26",
+   "syn": "Un famoso psicanalista, esasperato da un paziente ansioso e appiccicoso, gli consiglia di trovare l'amore. Il paziente lo trova: è la figlia dello psicanalista. Commedia degli equivoci in una casa sul lago di Ginevra.",
+   "lb": 2.24,
+   "slug": "jamais-sans-mon-psy",
+   "fest": []
+  },
+  "calle": {
+   "t": "Calle Malaga",
+   "g": "Drammatico",
+   "dur": 116,
+   "dir": "Maryam Touzani",
+   "cast": "Carmen Maura, Marta Etura",
+   "paese": "Spagna/Marocco 2025",
+   "uscita": "2026-09-17",
+   "syn": "A Tangeri María Ángeles, spagnola di 79 anni, vive da sola e felice nella sua casa. Quando la figlia arriva da Madrid per venderla, lei fa di tutto per restare, e ritrova perfino l'amore. Premio del pubblico a Venezia.",
+   "lb": 3.67,
+   "slug": "calle-malaga",
+   "fest": [
+    {
+     "e": "Venezia 2025",
+     "t": "Premio del pubblico, Spotlight",
+     "win": true
+    },
+    {
+     "e": "Mar del Plata 2025",
+     "t": "Premio Astor Piazzolla e premio del pubblico",
+     "win": true
+    },
+    {
+     "e": "Toronto 2025",
+     "t": "Selezione ufficiale"
+    }
+   ]
+  },
+  "rumore": {
+   "t": "Il rumore delle cose nuove",
+   "g": "Drammatico",
+   "dur": null,
+   "dir": "Paolo Genovese",
+   "cast": "Emanuela Fanelli, Claudia Pandolfi, Vittoria Puccini, Stefano Accorsi",
+   "paese": "Italia 2026",
+   "uscita": "2026-11-12",
+   "syn": "Le vite di alcune famiglie di Milano si incrociano da anni senza che lo sappiano. Segreti, figli desiderati e una relazione violenta vengono a galla. Tratto dal romanzo dello stesso Genovese.",
+   "lb": 3.17,
+   "slug": "il-rumore-delle-cose-nuove",
+   "fest": [
+    {
+     "e": "Festa del Cinema di Roma 2026",
+     "t": "Film d'apertura"
+    }
+   ]
+  },
+  "nondirmi": {
+   "t": "Non dirmi che hai paura",
+   "g": "Biografico",
+   "dur": 102,
+   "dir": "Yasemin Şamdereli",
+   "cast": "Ilham Mohamed Osman",
+   "paese": "Italia/Germania 2024",
+   "uscita": "2024-12-05",
+   "syn": "La storia vera di Samia Yusuf Omar, ragazza somala velocissima che corse alle Olimpiadi di Pechino 2008, e del suo viaggio verso l'Europa. Dal libro di Giuseppe Catozzella.",
+   "lb": 3.49,
+   "slug": "samia-2024",
+   "fest": [
+    {
+     "e": "Alice nella città 2024",
+     "t": "Anteprima"
+    }
+   ]
+  },
+  "yes": {
+   "t": "Yes",
+   "g": "Drammatico",
+   "dur": 150,
+   "dir": "Nadav Lapid",
+   "cast": "",
+   "paese": "Francia/Israele/Cipro/Germania 2025",
+   "syn": "Un musicista jazz si mette al servizio di uomini di potere, mentre la Striscia di Gaza sprofonda nella violenza. Il regista israeliano di Synonymes, Orso d'oro a Berlino, riflette in modo provocatorio sul rapporto tra arte e dissenso.",
+   "lb": 3.48,
+   "slug": "yes-2025",
+   "fest": [
+    {
+     "e": "Cannes 2025",
+     "t": "Quinzaine des Cinéastes"
+    }
+   ]
+  },
+  "minotaur": {
+   "t": "Minotaur",
+   "g": "Drammatico",
+   "dur": 135,
+   "dir": "Andrey Zvyagintsev",
+   "cast": "Dmitriy Mazurov, Iris Lebedeva",
+   "paese": "Francia/Germania/Lettonia 2026",
+   "uscita": "2026-10-29",
+   "syn": "Russia, 2022. Gleb è un imprenditore di successo, schiacciato dalle scelte per la sua azienda e da un mondo che va in pezzi. Quando scopre che la moglie lo tradisce, la sua vita ordinata crolla. Grand Prix al Festival di Cannes 2026.",
+   "lb": 3.71,
+   "slug": "minotaur-2026",
+   "fest": [
+    {
+     "e": "Cannes 2026",
+     "t": "Grand Prix",
+     "win": true
+    },
+    {
+     "e": "Sydney 2026",
+     "t": "Sydney Film Prize",
+     "win": true
+    }
+   ]
+  },
+  "mustang": {
+   "t": "Mustang",
+   "g": "Documentario",
+   "dur": 105,
+   "dir": "Kasia Smutniak",
+   "cast": "",
+   "paese": "Italia 2026",
+   "syn": "Il documentario nasce dal viaggio che Kasia Smutniak fece nel 2003 con Pietro Taricone nella regione del Mustang, in Nepal. Racconta vent'anni di amore, perdita e memoria, e la scuola che lei ha fondato lassù. Premio del pubblico alla Festa del Cinema di Roma.",
+   "lb": 3.54,
+   "slug": "mustang-2026",
+   "fest": [
+    {
+     "e": "Festa del Cinema di Roma 2026",
+     "t": "Premio del pubblico",
+     "win": true
+    }
+   ]
+  },
+  "fragole": {
+   "t": "La notte delle fragole",
+   "g": "Commedia",
+   "dur": null,
+   "dir": "Alessandro Genovesi",
+   "cast": "Ficarra e Picone, Anna Foglietta, Vittoria Puccini",
+   "paese": "Italia 2026",
+   "uscita": "2026-11-26",
+   "syn": "Dopo una lite con la compagna, Salvo chiede di dormire una sola notte a casa di Valentino, che ha una vita tutta in ordine. Poi non se ne va più: equivoci e bugie a catena.",
+   "lb": null,
+   "slug": "la-notte-delle-fragole",
+   "fest": []
+  }
+ },
+ "SHOWS": [
+  {
+   "d": "2026-11-30",
+   "t": "21:00",
+   "f": "sheep",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "21:00",
+   "f": "whn",
+   "s": "pa"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "15:00",
+   "f": "sheep",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "21:00",
+   "f": "sheep",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "21:00",
+   "f": "sedomani",
+   "s": "ca"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "21:00",
+   "f": "yes",
+   "s": "ti",
+   "tags": [
+    "cm"
+   ]
+  },
+  {
+   "d": "2026-12-02",
+   "t": "15:00",
+   "f": "sedomani",
+   "s": "ca"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "21:00",
+   "f": "sedomani",
+   "s": "ca"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "21:00",
+   "f": "terapia",
+   "s": "pa"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "21:00",
+   "f": "sedomani",
+   "s": "ca"
+  },
+  {
+   "d": "2026-11-30",
+   "t": "21:00",
+   "f": "whn",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "15:00",
+   "f": "rumore",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "21:00",
+   "f": "rumore",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "21:00",
+   "f": "sedomani",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "15:00",
+   "f": "whn",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "21:00",
+   "f": "whn",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-04",
+   "t": "21:00",
+   "f": "minotaur",
+   "s": "ga"
+  },
+  {
+   "d": null,
+   "t": "10:30",
+   "f": "sedomani",
+   "s": "cs"
+  },
+  {
+   "d": "2026-11-30",
+   "t": "15:00",
+   "f": "calle",
+   "s": "ol",
+   "tags": [
+    "rass"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "20:45",
+   "f": "calle",
+   "s": "ol",
+   "tags": [
+    "rass"
+   ]
+  },
+  {
+   "d": "2026-12-02",
+   "t": "20:45",
+   "f": "calle",
+   "s": "ol",
+   "tags": [
+    "rass"
+   ]
+  },
+  {
+   "d": "2026-12-03",
+   "t": "21:00",
+   "f": "mustang",
+   "s": "ol",
+   "tags": [
+    "spec"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "15:00",
+   "f": "nondirmi",
+   "s": "me"
+  },
+  {
+   "d": "2026-11-30",
+   "t": "21:00",
+   "f": "nondirmi",
+   "s": "me"
+  },
+  {
+   "d": "2026-12-04",
+   "t": "21:00",
+   "f": "fragole",
+   "s": "me"
+  },
+  {
+   "d": "2026-12-05",
+   "t": "21:00",
+   "f": "fragole",
+   "s": "me"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "18:00",
+   "f": "fragole",
+   "s": "me"
+  },
+  {
+   "d": "2026-12-06",
+   "t": "21:00",
+   "f": "fragole",
+   "s": "me"
+  }
+ ]
+};
