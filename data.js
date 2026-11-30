@@ -416,7 +416,10 @@ window.CINEMA_DATA = {
    "syn": "Su un'isola nascosta in mezzo all'oceano vivono i draghi marini. Rufus è l'unico che non sa nuotare e se ne sta per conto suo. Quando l'isola rischia di essere scoperta, toccherà proprio a lui superare la paura dell'acqua per salvare la sua famiglia. Per bambini.",
    "lb": null,
    "slug": "rufus-the-sea-serpent-who-couldnt-swim",
-   "fest": []
+   "fest": [],
+   "poster": "/8thnn6W9p3oayv6cf1M3RezNah8.jpg",
+   "backdrop": "/mH7bfSIQelApYiTlefB8rKNJ81J.jpg",
+   "tmdb": 1512207
   },
   "light": {
    "t": "A bit of light",
@@ -434,7 +437,10 @@ window.CINEMA_DATA = {
      "e": "Venezia 2026",
      "t": "In concorso"
     }
-   ]
+   ],
+   "poster": "/lJ6nmoioDB6aulJlPVyJCd56RT1.jpg",
+   "backdrop": "/kpXBFnbHvEe99vQfhn0TDZW47LU.jpg",
+   "tmdb": 1736490
   },
   "amato": {
    "t": "L'essere amato",
@@ -457,7 +463,10 @@ window.CINEMA_DATA = {
      "e": "Festa del Cinema di Roma 2026",
      "t": "Best Of"
     }
-   ]
+   ],
+   "poster": "/aV3dZ2xlUoGHT0N6a47ZZOACZmv.jpg",
+   "backdrop": "/cOVksdufHNF6OHuH7D3yBSxSBbL.jpg",
+   "tmdb": 1074074
   },
   "mario": {
    "t": "Super Mario Galaxy – Il film",
@@ -470,7 +479,10 @@ window.CINEMA_DATA = {
    "syn": "Il seguito del film di Super Mario: questa volta l'avventura si sposta tra le stelle e i pianeti della galassia. Per bambini e famiglie.",
    "lb": 2.88,
    "slug": "the-super-mario-galaxy-movie",
-   "fest": []
+   "fest": [],
+   "poster": "/pxH7Hqg8dSROSunEQyUPLtTeEQy.jpg",
+   "backdrop": "/kxQiIJ4gVcD3K6o14MJ72p5yRcE.jpg",
+   "tmdb": 1226863
   },
   "fjord": {
    "t": "Fjord",
@@ -489,7 +501,10 @@ window.CINEMA_DATA = {
      "t": "Palma d'oro",
      "win": true
     }
-   ]
+   ],
+   "poster": "/e6qR7qbqxe66vh2ONZ8d5pCphA6.jpg",
+   "backdrop": "/iPVAMaI0W4lr7Rl56m0H388eR5.jpg",
+   "tmdb": 1401459
   },
   "prime": {
    "t": "Primetime",
@@ -507,7 +522,10 @@ window.CINEMA_DATA = {
      "e": "Venezia 2026",
      "t": "In concorso"
     }
-   ]
+   ],
+   "poster": "/sqArsDFYFryd5iKuoxLvr4y5NZv.jpg",
+   "backdrop": "/sEsMwSDUWGIx9EfNxzM6KzVSsSQ.jpg",
+   "tmdb": 1375441
   },
   "paw": {
    "t": "Paw Patrol: Missione Dinosauri",
@@ -520,7 +538,10 @@ window.CINEMA_DATA = {
    "syn": "I cuccioli della Paw Patrol partono per una nuova missione in un mondo pieno di dinosauri. Per i più piccoli.",
    "lb": 2.86,
    "slug": "paw-patrol-the-dino-movie",
-   "fest": []
+   "fest": [],
+   "poster": "/r5XkrcTtb7O2YeblRDpkuwh9ued.jpg",
+   "backdrop": "/dY4LyVSvjk9dN20YsxuouaMIMox.jpg",
+   "tmdb": 1185806
   },
   "taddeo": {
    "t": "Taddeo – L'esploratore e la lampada magica",
@@ -533,7 +554,10 @@ window.CINEMA_DATA = {
    "syn": "Taddeo, l'esploratore pasticcione, torna in una nuova avventura alla ricerca di una lampada magica. Per bambini e famiglie.",
    "lb": 2.83,
    "slug": "tad-and-the-magic-lamp",
-   "fest": []
+   "fest": [],
+   "poster": "/h4HmEpoNoFCuOkOzY0LIGEeQTuX.jpg",
+   "backdrop": "/zbpimMxf6Ms96v3Zypuv8WltMSO.jpg",
+   "tmdb": 1187326
   }
  },
  "SHOWS": [
