@@ -1,5 +1,5 @@
 // Service worker: l'app si apre anche senza rete e mostra sempre i dati più nuovi quando c'è.
-const VERSION = "v2";
+const VERSION = "v3";
 const CORE = "core-" + VERSION;
 const IMAGES = "img-" + VERSION;
 const SHELL = ["./", "./index.html", "./data.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];

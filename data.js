@@ -2,7 +2,7 @@
 window.CINEMA_DATA = {
  "updated": "lunedì 30 novembre 2026",
  "ratingsDate": "30 novembre 2026",
- "note": "I cinema di solito pubblicano gli orari una settimana alla volta: le date più lontane sono soprattutto rassegne (CineMinimo, Senti chi parla, cineforum).",
+ "note": "Verificato sui siti ufficiali il 30 novembre. L'Aquilone ha già pubblicato cineforum e cinemerende fino a marzo.",
  "noneFound": [
   {
    "place": "Lecco",
@@ -403,9 +403,164 @@ window.CINEMA_DATA = {
    "poster": "/nzlX2HHligtTE4d39VneaSmoOQp.jpg",
    "backdrop": "/krN2V7leYVBp6dOLzP11sM44eNb.jpg",
    "tmdb": 1019939
+  },
+  "rufus": {
+   "t": "Rufus – Il draghetto marino che non sapeva nuotare",
+   "ot": "Ruffen: Sjøormen som ikke kunne svømme",
+   "g": "Animazione",
+   "dur": 80,
+   "dir": "Endre Skandfer",
+   "cast": "",
+   "paese": "Norvegia/Belgio/Germania 2025",
+   "uscita": "2026-06-04",
+   "syn": "Su un'isola nascosta in mezzo all'oceano vivono i draghi marini. Rufus è l'unico che non sa nuotare e se ne sta per conto suo. Quando l'isola rischia di essere scoperta, toccherà proprio a lui superare la paura dell'acqua per salvare la sua famiglia. Per bambini.",
+   "lb": null,
+   "slug": "rufus-the-sea-serpent-who-couldnt-swim",
+   "fest": []
+  },
+  "light": {
+   "t": "A bit of light",
+   "ot": "Kami nour",
+   "g": "Drammatico",
+   "dur": 87,
+   "dir": "Ali Asgari",
+   "cast": "Misagh Zareh, Sadaf Asgari, Forouzan Jamshidnejad",
+   "paese": "Iran/Svizzera/Italia/Canada/Turchia 2026",
+   "syn": "Teheran. Un medico, arrestato e costretto a chiudere il suo ambulatorio, ha perso la speranza nel futuro. Passa una giornata con i fratelli e la madre per salutarli, ma la loro vicinanza e il loro affetto, poco a poco, lo riavvicinano alla vita.",
+   "lb": 3.33,
+   "slug": "a-bit-of-light-2026",
+   "fest": [
+    {
+     "e": "Venezia 2026",
+     "t": "In concorso"
+    }
+   ]
+  },
+  "amato": {
+   "t": "L'essere amato",
+   "ot": "El ser querido",
+   "g": "Drammatico",
+   "dur": 135,
+   "dir": "Rodrigo Sorogoyen",
+   "cast": "Javier Bardem, Victoria Luengo, Marina Foïs",
+   "paese": "Spagna/Francia 2026",
+   "uscita": "2026-11-12",
+   "syn": "Un famoso regista spagnolo, premio Oscar, sceglie la figlia trentenne, che vede poco, come protagonista del suo nuovo film da girare nel deserto. Sul set il lavoro diventa il terreno dove padre e figlia fanno i conti con anni di distanza e ferite.",
+   "lb": 3.84,
+   "slug": "the-beloved-2026",
+   "fest": [
+    {
+     "e": "Cannes 2026",
+     "t": "In concorso"
+    },
+    {
+     "e": "Festa del Cinema di Roma 2026",
+     "t": "Best Of"
+    }
+   ]
+  },
+  "mario": {
+   "t": "Super Mario Galaxy – Il film",
+   "ot": "The Super Mario Galaxy Movie",
+   "g": "Animazione",
+   "dur": 98,
+   "dir": "Aaron Horvath, Michael Jelenic",
+   "cast": "",
+   "paese": "USA/Giappone 2026",
+   "syn": "Il seguito del film di Super Mario: questa volta l'avventura si sposta tra le stelle e i pianeti della galassia. Per bambini e famiglie.",
+   "lb": 2.88,
+   "slug": "the-super-mario-galaxy-movie",
+   "fest": []
+  },
+  "fjord": {
+   "t": "Fjord",
+   "ot": "Fjord",
+   "g": "Drammatico",
+   "dur": 146,
+   "dir": "Cristian Mungiu",
+   "cast": "Sebastian Stan, Renate Reinsve",
+   "paese": "Romania/Norvegia 2026",
+   "syn": "Una coppia romeno-norvegese, molto religiosa, si trasferisce con i figli in un paesino sui fiordi della Norvegia. Un sospetto sul modo in cui educano i bambini mette la famiglia sotto gli occhi della comunità e dei servizi sociali. Un dramma sullo scontro tra culture e sui limiti della tolleranza.",
+   "lb": 3.72,
+   "slug": "fjord-2026",
+   "fest": [
+    {
+     "e": "Cannes 2026",
+     "t": "Palma d'oro",
+     "win": true
+    }
+   ]
+  },
+  "prime": {
+   "t": "Primetime",
+   "ot": "Primetime",
+   "g": "Drammatico",
+   "dur": 110,
+   "dir": "Lance Oppenheim",
+   "cast": "Robert Pattinson, Merritt Wever, Phoebe Bridgers",
+   "paese": "USA 2026",
+   "syn": "Stati Uniti, 2006. Il conduttore di un popolare reality che tende trappole ai predatori online vuole fare la storia della televisione, a ogni costo. Ispirato a una storia vera, il film guarda dietro le quinte della tv-spettacolo.",
+   "lb": 3.62,
+   "slug": "primetime-2026",
+   "fest": [
+    {
+     "e": "Venezia 2026",
+     "t": "In concorso"
+    }
+   ]
+  },
+  "paw": {
+   "t": "Paw Patrol: Missione Dinosauri",
+   "ot": "PAW Patrol: The Dino Movie",
+   "g": "Animazione",
+   "dur": 88,
+   "dir": "Cal Brunker",
+   "cast": "",
+   "paese": "USA/Canada 2026",
+   "syn": "I cuccioli della Paw Patrol partono per una nuova missione in un mondo pieno di dinosauri. Per i più piccoli.",
+   "lb": 2.86,
+   "slug": "paw-patrol-the-dino-movie",
+   "fest": []
+  },
+  "taddeo": {
+   "t": "Taddeo – L'esploratore e la lampada magica",
+   "ot": "Tadeo Jones y la lámpara mágica",
+   "g": "Animazione",
+   "dur": 94,
+   "dir": "Enrique Gato",
+   "cast": "",
+   "paese": "Spagna 2026",
+   "syn": "Taddeo, l'esploratore pasticcione, torna in una nuova avventura alla ricerca di una lampada magica. Per bambini e famiglie.",
+   "lb": 2.83,
+   "slug": "tad-and-the-magic-lamp",
+   "fest": []
   }
  },
  "SHOWS": [
+  {
+   "d": "2026-11-30",
+   "t": "15:00",
+   "f": "calle",
+   "s": "ol",
+   "tags": [
+    "rass"
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "15:00",
+   "f": "nondirmi",
+   "s": "me"
+  },
+  {
+   "d": "2026-11-30",
+   "t": "20:45",
+   "f": "calle",
+   "s": "ol",
+   "tags": [
+    "rass"
+   ]
+  },
   {
    "d": "2026-11-30",
    "t": "21:00",
@@ -422,6 +577,18 @@ window.CINEMA_DATA = {
    "s": "pa"
   },
   {
+   "d": "2026-11-30",
+   "t": "21:00",
+   "f": "whn",
+   "s": "ga"
+  },
+  {
+   "d": "2026-11-30",
+   "t": "21:00",
+   "f": "nondirmi",
+   "s": "me"
+  },
+  {
    "d": "2026-12-01",
    "t": "15:00",
    "f": "sheep",
@@ -429,6 +596,12 @@ window.CINEMA_DATA = {
    "tags": [
     "cf"
    ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "15:00",
+   "f": "rumore",
+   "s": "ga"
   },
   {
    "d": "2026-12-01",
@@ -455,6 +628,12 @@ window.CINEMA_DATA = {
    ]
   },
   {
+   "d": "2026-12-01",
+   "t": "21:00",
+   "f": "rumore",
+   "s": "ga"
+  },
+  {
    "d": "2026-12-02",
    "t": "15:00",
    "f": "sedomani",
@@ -462,9 +641,30 @@ window.CINEMA_DATA = {
   },
   {
    "d": "2026-12-02",
+   "t": "20:45",
+   "f": "calle",
+   "s": "ol",
+   "tags": [
+    "rass"
+   ]
+  },
+  {
+   "d": "2026-12-02",
    "t": "21:00",
    "f": "sedomani",
    "s": "ca"
+  },
+  {
+   "d": "2026-12-02",
+   "t": "21:00",
+   "f": "sedomani",
+   "s": "ga"
+  },
+  {
+   "d": "2026-12-03",
+   "t": "15:00",
+   "f": "whn",
+   "s": "ga"
   },
   {
    "d": "2026-12-03",
@@ -479,79 +679,10 @@ window.CINEMA_DATA = {
    "s": "ca"
   },
   {
-   "d": "2026-11-30",
-   "t": "21:00",
-   "f": "whn",
-   "s": "ga"
-  },
-  {
-   "d": "2026-12-01",
-   "t": "15:00",
-   "f": "rumore",
-   "s": "ga"
-  },
-  {
-   "d": "2026-12-01",
-   "t": "21:00",
-   "f": "rumore",
-   "s": "ga"
-  },
-  {
-   "d": "2026-12-02",
-   "t": "21:00",
-   "f": "sedomani",
-   "s": "ga"
-  },
-  {
-   "d": "2026-12-03",
-   "t": "15:00",
-   "f": "whn",
-   "s": "ga"
-  },
-  {
    "d": "2026-12-03",
    "t": "21:00",
    "f": "whn",
    "s": "ga"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "21:00",
-   "f": "minotaur",
-   "s": "ga"
-  },
-  {
-   "d": null,
-   "t": "10:30",
-   "f": "sedomani",
-   "s": "cs"
-  },
-  {
-   "d": "2026-11-30",
-   "t": "15:00",
-   "f": "calle",
-   "s": "ol",
-   "tags": [
-    "rass"
-   ]
-  },
-  {
-   "d": "2026-11-30",
-   "t": "20:45",
-   "f": "calle",
-   "s": "ol",
-   "tags": [
-    "rass"
-   ]
-  },
-  {
-   "d": "2026-12-02",
-   "t": "20:45",
-   "f": "calle",
-   "s": "ol",
-   "tags": [
-    "rass"
-   ]
   },
   {
    "d": "2026-12-03",
@@ -563,16 +694,10 @@ window.CINEMA_DATA = {
    ]
   },
   {
-   "d": "2026-11-30",
-   "t": "15:00",
-   "f": "nondirmi",
-   "s": "me"
-  },
-  {
-   "d": "2026-11-30",
+   "d": "2026-12-04",
    "t": "21:00",
-   "f": "nondirmi",
-   "s": "me"
+   "f": "minotaur",
+   "s": "ga"
   },
   {
    "d": "2026-12-04",
@@ -608,12 +733,49 @@ window.CINEMA_DATA = {
    ]
   },
   {
+   "d": "2026-12-12",
+   "t": "15:30",
+   "f": "rufus",
+   "s": "aq",
+   "tags": [
+    "kid"
+   ],
+   "note": "Cinemerenda: film per famiglie del sabato pomeriggio."
+  },
+  {
+   "d": "2026-12-14",
+   "t": "21:00",
+   "f": "light",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "15:00",
+   "f": "light",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
    "d": "2026-12-15",
    "t": "21:00",
    "f": "hen",
    "s": "ti",
    "tags": [
     "cm"
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "21:00",
+   "f": "light",
+   "s": "aq",
+   "tags": [
+    "cf"
    ]
   },
   {
@@ -624,6 +786,135 @@ window.CINEMA_DATA = {
    "tags": [
     "cm"
    ]
+  },
+  {
+   "d": "2027-01-11",
+   "t": "21:00",
+   "f": "amato",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-12",
+   "t": "15:00",
+   "f": "amato",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-12",
+   "t": "21:00",
+   "f": "amato",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-16",
+   "t": "15:30",
+   "f": "mario",
+   "s": "aq",
+   "tags": [
+    "kid"
+   ],
+   "note": "Cinemerenda: film per famiglie del sabato pomeriggio."
+  },
+  {
+   "d": "2027-01-18",
+   "t": "21:00",
+   "f": "fjord",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-19",
+   "t": "15:00",
+   "f": "fjord",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-19",
+   "t": "21:00",
+   "f": "fjord",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-25",
+   "t": "21:00",
+   "f": "prime",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-01-26",
+   "t": "15:00",
+   "f": "prime",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-02-01",
+   "t": "21:00",
+   "f": "minotaur",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-02-02",
+   "t": "15:00",
+   "f": "minotaur",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-02-02",
+   "t": "21:00",
+   "f": "minotaur",
+   "s": "aq",
+   "tags": [
+    "cf"
+   ]
+  },
+  {
+   "d": "2027-02-20",
+   "t": "15:30",
+   "f": "paw",
+   "s": "aq",
+   "tags": [
+    "kid"
+   ],
+   "note": "Cinemerenda: film per famiglie del sabato pomeriggio."
+  },
+  {
+   "d": "2027-03-20",
+   "t": "15:30",
+   "f": "taddeo",
+   "s": "aq",
+   "tags": [
+    "kid"
+   ],
+   "note": "Cinemerenda: film per famiglie del sabato pomeriggio."
   }
  ]
 };
