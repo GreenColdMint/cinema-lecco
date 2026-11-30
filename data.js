@@ -147,7 +147,8 @@ window.CINEMA_DATA = {
      "e": "Cannes 2026",
      "t": "In concorso"
     }
-   ]
+   ],
+   "ot": "Sheep in the Box"
   },
   "whn": {
    "t": "Wild Horse Nine",
@@ -168,7 +169,8 @@ window.CINEMA_DATA = {
      "e": "Toronto 2026",
      "t": "Selezione ufficiale"
     }
-   ]
+   ],
+   "ot": "Wild Horse Nine"
   },
   "sedomani": {
    "t": "Se domani non torno",
@@ -203,7 +205,8 @@ window.CINEMA_DATA = {
    "syn": "Un famoso psicanalista, esasperato da un paziente ansioso e appiccicoso, gli consiglia di trovare l'amore. Il paziente lo trova: è la figlia dello psicanalista. Commedia degli equivoci in una casa sul lago di Ginevra.",
    "lb": 2.24,
    "slug": "jamais-sans-mon-psy",
-   "fest": []
+   "fest": [],
+   "ot": "Jamais sans mon psy"
   },
   "calle": {
    "t": "Calle Malaga",
@@ -231,7 +234,8 @@ window.CINEMA_DATA = {
      "e": "Toronto 2025",
      "t": "Selezione ufficiale"
     }
-   ]
+   ],
+   "ot": "Calle Málaga"
   },
   "rumore": {
    "t": "Il rumore delle cose nuove",
@@ -267,7 +271,8 @@ window.CINEMA_DATA = {
      "e": "Alice nella città 2024",
      "t": "Anteprima"
     }
-   ]
+   ],
+   "ot": "Samia"
   },
   "yes": {
    "t": "Yes",
@@ -284,7 +289,8 @@ window.CINEMA_DATA = {
      "e": "Cannes 2025",
      "t": "Quinzaine des Cinéastes"
     }
-   ]
+   ],
+   "ot": "Yes!"
   },
   "minotaur": {
    "t": "Minotaur",
@@ -308,7 +314,8 @@ window.CINEMA_DATA = {
      "t": "Sydney Film Prize",
      "win": true
     }
-   ]
+   ],
+   "ot": "Minotaur"
   },
   "mustang": {
    "t": "Mustang",
@@ -326,7 +333,8 @@ window.CINEMA_DATA = {
      "t": "Premio del pubblico",
      "win": true
     }
-   ]
+   ],
+   "ot": "Mustang"
   },
   "fragole": {
    "t": "La notte delle fragole",

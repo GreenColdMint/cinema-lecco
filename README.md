@@ -45,3 +45,12 @@ Note:
 - Colori sale disponibili (`c`): `--aq --pa --ca --ga --cs --ol --me --ti`.
 - `lb` = voto medio Letterboxd su 5 (null se non c'è). `slug` = parte finale dell'indirizzo letterboxd.com/film/<slug>/.
 - Mai copiare locandine o loghi: le copertine sono illustrazioni generate dalla pagina.
+
+## Locandine (TMDB)
+
+- `scripts/posters.mjs` cerca su TMDB i film di `data.js` che non hanno ancora `poster` e aggiunge `poster`, `backdrop` e `tmdb` (id).
+- Gira da solo con GitHub Actions (`.github/workflows/posters.yml`) ogni volta che `data.js` cambia, oppure a mano dalla scheda **Actions → Locandine TMDB → Run workflow**.
+- Il token TMDB sta **solo** nel segreto `TMDB_TOKEN` del progetto (Settings → Secrets and variables → Actions). Non va mai scritto nei file.
+- Per correggere una locandina sbagliata: in `data.js` metti `"tmdb": <id giusto>` e togli `poster`; per non mostrarla: `"poster": false`.
+- Campo facoltativo `ot` = titolo originale, aiuta la ricerca.
+- Il sito mostra la frase richiesta da TMDB: usa le loro API ma non è approvato né certificato da TMDB.

@@ -61,6 +61,8 @@ button,select{font:inherit;color:inherit}
 .fc:focus-visible .po{outline:3px solid var(--accent);outline-offset:2px}
 .po{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .po > svg{position:absolute;inset:0;width:100%;height:100%}
+.po > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po.has-img .pt{display:none}.fc .fn{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .po::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .po .pt{display:block;color:#fff;font-stretch:75%;font-weight:800;font-size:20px;line-height:1.05;text-wrap:balance}
 .po .pb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
@@ -87,10 +89,10 @@ select{min-height:40px;font-size:16px;padding:6px 10px;border-radius:8px;border:
 .day h2 .tag{font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 8px}
 .list{display:flex;flex-direction:column;gap:8px}
 .thumb{position:relative;width:76px;min-width:76px;min-height:112px;align-self:stretch;border-radius:9px 0 0 9px;overflow:hidden;display:block}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb svg,.thumb img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .thumb:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .hero{position:relative;margin:-18px -18px 12px;aspect-ratio:16/9;overflow:hidden;border-radius:14px 14px 0 0}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero svg,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .hero .ht{position:absolute;z-index:1;left:16px;right:56px;bottom:12px;margin:0;color:#fff;font-stretch:75%;font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.05;text-wrap:balance}
 .hero .x{position:absolute;z-index:1;top:8px;right:8px;color:#fff;background:rgba(0,0,0,.35);border-radius:99px}
@@ -295,6 +297,8 @@ const menu = sh => `<div class="menu" role="menu">
   <a role="menuitem" href="${SALE[sh.s].url}" target="_blank" rel="noopener">${ICON.web}Programma sul sito del cinema</a></div>`;
 const year = f => (f.paese.match(/\d{4}/) || [""])[0];
 
+const TMDB_IMG = "https://image.tmdb.org/t/p/";
+const img = (path, size, alt) => path && /^\/[\w.-]+$/.test(path) ? `<img src="${TMDB_IMG}${size}${path}" alt="${esc(alt || "")}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
 const FSHORT = e => { const m = [["Festa del Cinema di Roma","Roma"],["Alice nella città","Alice"],["Mar del Plata","Mar del Plata"]].find(x => e.startsWith(x[0])); return m ? m[1] : e.replace(/\s*\d{4}$/, ""); };
 const fmtLb = v => v == null ? "" : v.toFixed(1).replace(".", ",");
 const lbUrl = f => "https://letterboxd.com/film/" + f.slug + "/";
@@ -338,7 +342,7 @@ const activeList = () => [
 const showRow = sh => {
   const f = FILMS[sh.f], s = SALE[sh.s], i = SHOWS.indexOf(sh);
   return `<div class="show" data-film="${sh.f}" style="--c:var(${s.c})">
-    <div class="thumb" aria-hidden="true">${art(sh.f, "t")}</div>
+    <div class="thumb" aria-hidden="true">${art(sh.f, "t")}${img(f.poster, "w185")}</div>
     <div class="info">
       <div class="top"><span class="time">${esc(sh.t)}</span><span class="sep">–</span><span class="chall">${esc(hallTxt(s))}</span></div>
       <div class="trow"><button class="ttl" data-film="${sh.f}">${esc(f.t)}</button>${favs.has(sh.f) ? `<span class="fs" aria-label="Nei preferiti">${ICON.starOn}</span>` : ""}</div>
@@ -375,7 +379,8 @@ const filmView = list => {
     const f = FILMS[k], sh = list.filter(s => s.f === k), sale = [...new Set(sh.map(s => s.s))];
     const bs = [...new Set(sh.flatMap(badgesOf))].filter(b => b !== "chk");
     return `<button class="fc" data-film="${k}" aria-label="${esc(f.t)}, di ${esc(f.dir)}">
-      <div class="po">${art(k, "p")}<div class="ptop">${f.lb != null ? `<span class="plb">★ ${fmtLb(f.lb)}</span>` : ""}${topFest(f) ? `<span class="paw${topFest(f).win ? " win" : ""}" title="${esc(festShort(f))}">${esc(FSHORT(topFest(f).e))}</span>` : ""}<span class="sp"></span>${favs.has(k) ? `<span class="ps">${ICON.starOn}</span>` : ""}</div><div class="pbot">${bs.length ? `<div class="pb">${bs.map(b => `<span class="b ${b}">${BADGE[b]}</span>`).join("")}</div>` : ""}<span class="pt">${esc(f.t)}</span></div></div>
+      <div class="po${f.poster ? " has-img" : ""}">${art(k, "p")}${img(f.poster, "w342", "Locandina di " + f.t)}<div class="ptop">${f.lb != null ? `<span class="plb">★ ${fmtLb(f.lb)}</span>` : ""}${topFest(f) ? `<span class="paw${topFest(f).win ? " win" : ""}" title="${esc(festShort(f))}">${esc(FSHORT(topFest(f).e))}</span>` : ""}<span class="sp"></span>${favs.has(k) ? `<span class="ps">${ICON.starOn}</span>` : ""}</div><div class="pbot">${bs.length ? `<div class="pb">${bs.map(b => `<span class="b ${b}">${BADGE[b]}</span>`).join("")}</div>` : ""}<span class="pt">${esc(f.t)}</span></div></div>
+      ${f.poster ? `<span class="fn">${esc(f.t)}</span>` : ""}
       <span class="fd">di ${esc(f.dir)} · ${year(f)}</span>
       <span class="fm">${esc(f.g)} · ${sh.length} ${sh.length === 1 ? "proiezione" : "proiezioni"} · ${sale.length === 1 ? esc(SALE[sale[0]].town) : sale.length + " sale"}</span>
     </button>`;
@@ -416,7 +421,7 @@ const openFilm = k => {
   const f = FILMS[k], shows = SHOWS.filter(s => s.f === k);
   if (!ov.classList.contains("open")) lastFocus = document.activeElement;
   const bySala = [...new Set(shows.map(s => s.s))].sort((a, b) => SALE[a].km - SALE[b].km);
-  sheet.innerHTML = `<div class="hero">${art(k, "h")}<h3 class="ht" id="mT">${esc(f.t)}</h3><button class="ib x" id="close" aria-label="Chiudi">${ICON.x}</button></div>
+  sheet.innerHTML = `<div class="hero">${art(k, "h")}${img(f.backdrop || f.poster, f.backdrop ? "w780" : "w500")}<h3 class="ht" id="mT">${esc(f.t)}</h3><button class="ib x" id="close" aria-label="Chiudi">${ICON.x}</button></div>
     <div class="dir" style="font-size:16px;font-weight:600">di ${esc(f.dir)} · ${year(f)}</div>
     <div class="badges">${[...new Set(shows.flatMap(badgesOf))].map(b => `<span class="b ${b}">${BADGE[b]}</span>`).join("")}</div>
     <p class="syn">${esc(f.syn)}</p>
@@ -473,10 +478,10 @@ fGen.addEventListener("change", () => { state.gen = fGen.value; render(); });
 window.addEventListener("hashchange", () => { const v = location.hash === "#film" ? "film" : "cal"; if (v !== state.view) { state.view = v; render(); } });
 
 $("sub").textContent = "Lecco e dintorni · " + (D.weekLabel || "");
-$("upd").textContent = [D.updated ? "Aggiornato " + D.updated + "." : "", D.note || "", "I preferiti restano salvati solo su questo dispositivo.", D.ratingsDate ? "Voti Letterboxd rilevati il " + D.ratingsDate + "." : "", "Le immagini dei film sono illustrazioni ispirate al genere, non le locandine ufficiali."].filter(Boolean).join(" ");
+$("upd").textContent = [D.updated ? "Aggiornato " + D.updated + "." : "", D.note || "", "I preferiti restano salvati solo su questo dispositivo.", D.ratingsDate ? "Voti Letterboxd rilevati il " + D.ratingsDate + "." : "", "Locandine e immagini da TMDB. Questo sito usa le API di TMDB ma non è approvato né certificato da TMDB. Quando la locandina manca, la copertina è un'illustrazione ispirata al genere."].filter(Boolean).join(" ");
 $("none").innerHTML = (D.noneFound || []).map(x => `<strong>${esc(x.place)}:</strong> ${esc(x.text)}`).join(" ");
 if (!(D.noneFound || []).length) $("noneSec").hidden = true;
-$("src").innerHTML = "Fonti: " + Object.values(SALE).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.n + ", " + x.town)}</a>`).join(" · ") + " · <a href=\"https://letterboxd.com/\" target=\"_blank\" rel=\"noopener\">Letterboxd</a>";
+$("src").innerHTML = "Fonti: " + Object.values(SALE).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.n + ", " + x.town)}</a>`).join(" · ") + " · <a href=\"https://letterboxd.com/\" target=\"_blank\" rel=\"noopener\">Letterboxd</a> · <a href=\"https://www.themoviedb.org/\" target=\"_blank\" rel=\"noopener\">TMDB</a>";
 if (!SHOWS.length) $("out").innerHTML = '<div class="empty">Dati della settimana non disponibili.</div>';
 render();
 }
