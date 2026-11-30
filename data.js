@@ -148,7 +148,10 @@ window.CINEMA_DATA = {
      "t": "In concorso"
     }
    ],
-   "ot": "Sheep in the Box"
+   "ot": "Sheep in the Box",
+   "poster": "/yYFPOWP1Kry7w6BfPTTkgG1E70m.jpg",
+   "backdrop": "/amb1K8scReOvlUjRAyntKoZ7MLJ.jpg",
+   "tmdb": 1553969
   },
   "whn": {
    "t": "Wild Horse Nine",
@@ -170,7 +173,10 @@ window.CINEMA_DATA = {
      "t": "Selezione ufficiale"
     }
    ],
-   "ot": "Wild Horse Nine"
+   "ot": "Wild Horse Nine",
+   "poster": "/og5qagWp4ZqVl28nbBwiBHZprJM.jpg",
+   "backdrop": "/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
+   "tmdb": 891621
   },
   "sedomani": {
    "t": "Se domani non torno",
@@ -192,7 +198,10 @@ window.CINEMA_DATA = {
      "e": "Giffoni 2026",
      "t": "Anteprima"
     }
-   ]
+   ],
+   "poster": "/yfnAxbirYCIm1qP9ZT9LjYIj6DQ.jpg",
+   "backdrop": "/uIztlFaiWBy0tOLPPmJtFeINliV.jpg",
+   "tmdb": 1583853
   },
   "terapia": {
    "t": "Terapia di famiglia",
@@ -206,7 +215,10 @@ window.CINEMA_DATA = {
    "lb": 2.24,
    "slug": "jamais-sans-mon-psy",
    "fest": [],
-   "ot": "Jamais sans mon psy"
+   "ot": "Jamais sans mon psy",
+   "poster": "/cJUjUI1hyIlCax8GRmxIiaHxRFq.jpg",
+   "backdrop": "/8gULQzYQtlTKdchPCKbQAb5tBjG.jpg",
+   "tmdb": 1130402
   },
   "calle": {
    "t": "Calle Malaga",
@@ -235,7 +247,10 @@ window.CINEMA_DATA = {
      "t": "Selezione ufficiale"
     }
    ],
-   "ot": "Calle Málaga"
+   "ot": "Calle Málaga",
+   "poster": "/azbn8uDQ7kAyDX57EKjsrUFSCSr.jpg",
+   "backdrop": "/81jteI5xIztDCFPhMXBTmT5MdW9.jpg",
+   "tmdb": 1399462
   },
   "rumore": {
    "t": "Il rumore delle cose nuove",
@@ -253,7 +268,10 @@ window.CINEMA_DATA = {
      "e": "Festa del Cinema di Roma 2026",
      "t": "Film d'apertura"
     }
-   ]
+   ],
+   "poster": "/2Wq59OquoiAmgs1A86FfJcnzxfs.jpg",
+   "backdrop": "/ltkrt9Urr2xbBnxOEYHjPtbzBLu.jpg",
+   "tmdb": 1544126
   },
   "nondirmi": {
    "t": "Non dirmi che hai paura",
@@ -272,7 +290,10 @@ window.CINEMA_DATA = {
      "t": "Anteprima"
     }
    ],
-   "ot": "Samia"
+   "ot": "Samia",
+   "poster": "/VnpCyGLUKcOg43dfsmAXVHO0nn.jpg",
+   "backdrop": "/ov8J2gXTvhOSmAc5zS3b767iG0e.jpg",
+   "tmdb": 1178684
   },
   "yes": {
    "t": "Yes",
@@ -290,7 +311,10 @@ window.CINEMA_DATA = {
      "t": "Quinzaine des Cinéastes"
     }
    ],
-   "ot": "Yes!"
+   "ot": "Yes!",
+   "poster": "/hLtHKUzBRKK8Hv5Rn6w3tJ7s8IP.jpg",
+   "backdrop": "/rOl9x0SK2x9CSl6bV9R7Zny8O2A.jpg",
+   "tmdb": 1149614
   },
   "minotaur": {
    "t": "Minotaur",
@@ -315,7 +339,10 @@ window.CINEMA_DATA = {
      "win": true
     }
    ],
-   "ot": "Minotaur"
+   "ot": "Minotaur",
+   "poster": "/gMPqcNmJaEmIArwxzvnuPI7H1Ob.jpg",
+   "backdrop": "/m992n3hkPkncKK2n2UDi5FJabRv.jpg",
+   "tmdb": 848700
   },
   "mustang": {
    "t": "Mustang",
@@ -334,7 +361,10 @@ window.CINEMA_DATA = {
      "win": true
     }
    ],
-   "ot": "Mustang"
+   "ot": "Mustang",
+   "poster": "/td0dZlkmJlXWIp8UkJPTJC39xFt.jpg",
+   "backdrop": "/iV7vUmTdOKiqGyXWlk6E1YRGDuP.jpg",
+   "tmdb": 1729904
   },
   "fragole": {
    "t": "La notte delle fragole",
@@ -347,7 +377,10 @@ window.CINEMA_DATA = {
    "syn": "Dopo una lite con la compagna, Salvo chiede di dormire una sola notte a casa di Valentino, che ha una vita tutta in ordine. Poi non se ne va più: equivoci e bugie a catena.",
    "lb": null,
    "slug": "la-notte-delle-fragole",
-   "fest": []
+   "fest": [],
+   "poster": "/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
+   "backdrop": "/yVBsmVBD5DKJRX1U5PVXlVL6L35.jpg",
+   "tmdb": 1708090
   }
  },
  "SHOWS": [
