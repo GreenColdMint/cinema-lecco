@@ -61,7 +61,8 @@ button,select{font:inherit;color:inherit}
 .fhead h3{margin:0;font-stretch:80%;font-size:26px}
 .factions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
 .chip.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;flex:1}
-.galwrap{display:flex;flex-direction:column;gap:8px}
+.galwrap{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}.galh{font-stretch:85%;font-size:20px;margin:0 0 -40px;min-height:44px;display:flex;align-items:center;padding-right:100px}
+.wkh{font-stretch:85%;font-size:15px;text-transform:none;color:var(--accent);margin:8px 0 -10px;border-top:2px solid var(--accent);padding-top:10px}
 .galnav{display:flex;justify-content:flex-end;gap:4px}
 .galnav .ib{border:1px solid var(--line);border-radius:99px;color:var(--fg)}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
@@ -178,15 +179,15 @@ footer a{color:inherit}
 <body>
 <div class="wrap">
   <header>
-    <h1>Settimana al cinema</h1>
+    <h1>Al cinema</h1>
     <p class="sub" id="sub">Lecco e dintorni</p>
     <div class="install" id="install" hidden><span id="installTxt"></span><button class="chip" id="installBtn" hidden>Installa</button><button class="ib" id="installX" aria-label="Chiudi suggerimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   </header>
 
   <div class="bar">
     <div class="seg" role="tablist" aria-label="Vista">
-      <button role="tab" data-view="cal" id="tCal">Calendario</button>
       <button role="tab" data-view="film" id="tFilm">Film</button>
+      <button role="tab" data-view="cal" id="tCal">Calendario</button>
     </div>
     <button class="fbtn" id="fbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtri<span id="fcount"></span></button>
   </div>
@@ -226,7 +227,21 @@ footer a{color:inherit}
 <script>
 {
 const D = window.CINEMA_DATA || {};
-const { WEEK_START, DAYS = [], RELEASES = {}, SALE = {}, FILMS = {}, SHOWS = [] } = D;
+const { RELEASES = {}, SALE = {}, FILMS = {}, SHOWS = [] } = D;
+/* Date: tutto è calcolato rispetto a oggi, così la pagina resta giusta anche tra un aggiornamento e l'altro */
+const pad = n => String(n).padStart(2, "0");
+const iso = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
+const parseD = d => { const [y, m, g] = d.split("-").map(Number); return new Date(y, m - 1, g); };
+const addDays = (d, n) => { const x = parseD(d); x.setDate(x.getDate() + n); return iso(x); };
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const TODAY = iso(new Date());
+const weekEnd = addDays(TODAY, 6);
+const monthEnd = addDays(TODAY, 30);
+const wkd = parseD(TODAY).getDay(); /* 0 domenica … 6 sabato */
+const wkStart = wkd === 0 ? addDays(TODAY, -2) : wkd === 6 ? addDays(TODAY, -1) : addDays(TODAY, 5 - wkd);
+const wkEnd = addDays(wkStart, 2);
+const shortDate = d => parseD(d).toLocaleDateString("it-IT", { day: "numeric", month: "short" });
+const monday = d => { const x = parseD(d); const g = (x.getDay() + 6) % 7; return addDays(d, -g); };
 
 const BADGE = {new:"Novità",cf:"Cineforum",rass:"Rassegna d'autore",cm:"CineMinimo",spec:"Evento speciale",vo:"Lingua originale",kid:"Per bambini",last:"Ultimi giorni",chk:"Da verificare"};
 const ICON = {
@@ -272,11 +287,11 @@ const saveFavs = () => { try { localStorage.setItem("cinemaLeccoFavs", JSON.stri
 const daysBetween = (a, b) => (new Date(b) - new Date(a)) / 864e5;
 const badgesOf = sh => {
   const f = FILMS[sh.f], out = [...(sh.tags || [])];
-  if (f.uscita && daysBetween(f.uscita, WEEK_START) <= 14 && daysBetween(f.uscita, WEEK_START) >= -7) out.unshift("new");
+  if (f.uscita && daysBetween(f.uscita, TODAY) <= 14 && daysBetween(f.uscita, TODAY) >= -7) out.unshift("new");
   if (f.vo) out.push("vo"); if (f.kid) out.push("kid");
   return [...new Set(out)];
 };
-const dayLabel = d => (DAYS.find(x => x[0] === d) || [d, "Giorno non indicato"])[1];
+const dayLabel = d => d ? cap(parseD(d).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })) : "Giorno non indicato";
 const slot = t => { const h = +t.slice(0, 2); return h < 13 ? "m" : h < 19 ? "p" : "s"; };
 const hallTxt = s => `${s.n}, ${s.town}`;
 const distTxt = s => s.km ? `${s.km} km · ${s.min} min` : `in città · ${s.min} min`;
@@ -324,9 +339,9 @@ const scoreLine = f => {
 };
 
 /* Filtri */
-const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; })();
-const state = { q: "tutti", sala: "", gen: "", ora: "", view: location.hash === "#film" ? "film" : "cal" };
-const QUICK = [["tutti","Tutta la settimana"],["oggi","Oggi"],["weekend","Weekend"],["fav","Preferiti"]];
+const today = TODAY;
+const state = { q: "settimana", sala: "", gen: "", ora: "", view: location.hash === "#calendario" ? "cal" : "film" };
+const QUICK = [["settimana","Questa settimana"],["oggi","Oggi"],["weekend","Weekend"],["mese","Prossimi 30 giorni"],["tutto","Tutto il programma"],["fav","Preferiti"]];
 const ORE = [["","Ogni orario"],["m","Mattina"],["p","Pomeriggio"],["s","Sera"]];
 const $ = id => document.getElementById(id);
 const fSala = $("fSala"), fGen = $("fGen");
@@ -334,8 +349,11 @@ fSala.innerHTML = '<option value="">Tutte le sale</option>' + Object.entries(SAL
 fGen.innerHTML = '<option value="">Tutti i generi</option>' + [...new Set(Object.values(FILMS).map(f => f.g))].sort().map(g => `<option>${esc(g)}</option>`).join("");
 
 const pass = sh => {
-  if (state.q === "oggi" && sh.d !== today) return false;
-  if (state.q === "weekend" && !["2026-12-04","2026-12-05","2026-12-06"].includes(sh.d)) return false;
+  if (sh.d && sh.d < TODAY) return false;
+  if (state.q === "oggi" && sh.d !== TODAY) return false;
+  if (state.q === "weekend" && !(sh.d && sh.d >= wkStart && sh.d <= wkEnd)) return false;
+  if (state.q === "settimana" && sh.d && sh.d > weekEnd) return false;
+  if (state.q === "mese" && sh.d && sh.d > monthEnd) return false;
   if (state.q === "fav" && !favs.has(sh.f)) return false;
   if (state.sala && sh.s !== state.sala) return false;
   if (state.gen && FILMS[sh.f].g !== state.gen) return false;
@@ -343,7 +361,7 @@ const pass = sh => {
   return true;
 };
 const activeList = () => [
-  state.q !== "tutti" && QUICK.find(x => x[0] === state.q)[1],
+  state.q !== "settimana" && QUICK.find(x => x[0] === state.q)[1],
   state.ora && ORE.find(x => x[0] === state.ora)[1],
   state.sala && hallTxt(SALE[state.sala]),
   state.gen
@@ -369,18 +387,23 @@ const showRow = sh => {
 
 const calendarView = list => {
   const filtering = activeList().length > 0;
-  return [...DAYS.map(d => d[0]), null].map(d => {
+  const dates = [...new Set(list.map(sh => sh.d).filter(Boolean))].sort();
+  let lastWeek = "";
+  const blocks = dates.map(d => {
     const items = list.filter(sh => sh.d === d).sort((a, b) => a.t.localeCompare(b.t) || SALE[a.s].km - SALE[b.s].km);
-    if (!items.length && (filtering || d === null)) return "";
-    const head = d ? dayLabel(d) : "Giorno non indicato";
-    const sub = d ? "" : '<p class="meta" style="margin:-4px 0 8px">Queste sale pubblicano solo gli orari "di oggi". Meglio chiamare prima di andare.</p>';
-    return `<div class="day"><h2>${head}${d === today ? '<span class="tag">Oggi</span>' : ""}</h2>${sub}
-      <div class="list">${items.length ? items.map(showRow).join("") : '<div class="empty">Programma non ancora pubblicato</div>'}</div>
-      ${d && RELEASES[d] && !filtering ? `<div class="rel">${esc(RELEASES[d])}</div>` : ""}</div>`;
-  }).join("");
+    const wk = monday(d);
+    const wkHead = wk !== lastWeek ? `<h3 class="wkh">${wk <= TODAY ? "Questa settimana" : "Settimana dal " + shortDate(wk) + " al " + shortDate(addDays(wk, 6))}</h3>` : "";
+    lastWeek = wk;
+    return `${wkHead}<div class="day"><h2>${dayLabel(d)}${d === TODAY ? '<span class="tag">Oggi</span>' : ""}</h2>
+      <div class="list">${items.map(showRow).join("")}</div>
+      ${RELEASES[d] && !filtering ? `<div class="rel">${esc(RELEASES[d])}</div>` : ""}</div>`;
+  });
+  const und = list.filter(sh => !sh.d).sort((a, b) => a.t.localeCompare(b.t));
+  if (und.length) blocks.push(`<div class="day"><h2>Giorno non indicato</h2><p class="meta" style="margin:-4px 0 8px">Queste sale pubblicano solo gli orari "di oggi". Meglio chiamare prima di andare.</p><div class="list">${und.map(showRow).join("")}</div></div>`);
+  return blocks.join("");
 };
 
-const filmView = list => {
+const filmView = (list, gid = "gal", label = "") => {
   const keys = [...new Set(list.map(s => s.f))];
   if (!keys.length) return "";
   const isNew = k => badgesOf({ f: k }).includes("new");
@@ -395,9 +418,8 @@ const filmView = list => {
       <span class="fm">${esc(f.g)} · ${sh.length} ${sh.length === 1 ? "proiezione" : "proiezioni"} · ${sale.length === 1 ? esc(SALE[sale[0]].town) : sale.length + " sale"}</span>
     </button>`;
   }).join("");
-  return `<div class="galwrap"><div class="galnav"><button class="ib" data-gal="-1" aria-label="Film precedenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" data-gal="1" aria-label="Film successivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Film della settimana">${cards}</div>
-    <p class="meta" style="margin:0">Tocca un film per vedere trama, cinema, giorni e orari.</p></div>`;
+  return `<div class="galwrap">${label ? `<h2 class="galh">${esc(label)}</h2>` : ""}<div class="galnav"><button class="ib" data-gal="-1" data-gid="${gid}" aria-label="Film precedenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" data-gal="1" data-gid="${gid}" aria-label="Film successivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="gal" id="${gid}" tabindex="0" aria-label="${esc(label || "Film")}">${cards}</div></div>`;
 };
 
 const render = () => {
@@ -412,10 +434,23 @@ const render = () => {
   const list = SHOWS.filter(pass);
   const nFilm = new Set(list.map(s => s.f)).size;
   $("fdone").textContent = state.view === "film" ? `Mostra ${nFilm} film` : `Mostra ${list.length} proiezioni`;
-  $("count").textContent = state.view === "film" ? `${nFilm} film questa settimana` : `${list.length} proiezioni · ${nFilm} film`;
+  $("count").textContent = `${list.length} proiezioni · ${nFilm} film`;
   $("active").innerHTML = act.map(a => `<span class="pill">${esc(a)}</span>`).join(" ");
-  const html = state.view === "film" ? filmView(list) : calendarView(list);
-  $("out").innerHTML = html || `<div class="empty">${state.q === "fav" && !favs.size ? "Nessun preferito: apri un film e tocca la stella per salvarlo." : state.q === "weekend" ? "Le sale non hanno ancora pubblicato il programma del weekend." : "Nessun film con questi filtri."}</div>`;
+  let html;
+  if (state.view === "film") {
+    const qLabel = QUICK.find(x => x[0] === state.q)[1];
+    html = filmView(list, "gal", state.q === "settimana" ? "In sala questa settimana" : qLabel);
+    if (state.q === "settimana") {
+      const q0 = state.q; state.q = "tutto";
+      const later = SHOWS.filter(pass).filter(sh => sh.d && sh.d > weekEnd);
+      state.q = q0;
+      const inWeek = new Set(list.map(sh => sh.f));
+      const laterOnly = later.filter(sh => !inWeek.has(sh.f));
+      if (laterOnly.length) html += filmView(laterOnly, "gal2", "Più avanti");
+    }
+    if (html) html += '<p class="meta" style="margin:0">Tocca un film per vedere trama, cinema, giorni e orari.</p>';
+  } else html = calendarView(list);
+  $("out").innerHTML = html || `<div class="empty">${state.q === "fav" && !favs.size ? "Nessun preferito: apri un film e tocca la stella per salvarlo." : state.q === "weekend" ? "Le sale non hanno ancora pubblicato il programma del weekend." : state.q === "oggi" ? "Oggi non ci sono proiezioni in programma." : "Nessun film con questi filtri."}</div>`;
 };
 
 $("halls").innerHTML = Object.values(SALE).sort((a, b) => a.km - b.km).map(s => `
@@ -454,7 +489,7 @@ const openFilm = k => {
 const closeFilm = () => { ov.classList.remove("open"); if (lastFocus) lastFocus.focus(); };
 const openFilters = () => { lastFocus = document.activeElement; fov.classList.add("open"); $("fclose").focus(); };
 const closeFilters = () => { fov.classList.remove("open"); $("fbtn").focus(); };
-const setView = v => { state.view = v; openMenu = -1; try { history.replaceState(null, "", v === "film" ? "#film" : "#calendario"); } catch (e) {} render(); };
+const setView = v => { state.view = v; openMenu = -1; try { history.replaceState(null, "", v === "cal" ? "#calendario" : "#film"); } catch (e) {} render(); };
 
 document.addEventListener("click", e => {
   const t = e.target;
@@ -466,10 +501,10 @@ document.addEventListener("click", e => {
   const v = t.closest("[data-view]"); if (v) { setView(v.dataset.view); return; }
   if (t.closest("#fbtn")) { openFilters(); return; }
   if (t.closest("#fclose") || t.closest("#fdone") || t === fov) { closeFilters(); return; }
-  if (t.closest("#freset")) { Object.assign(state, { q: "tutti", sala: "", gen: "", ora: "" }); render(); return; }
+  if (t.closest("#freset")) { Object.assign(state, { q: "settimana", sala: "", gen: "", ora: "" }); render(); return; }
   const q = t.closest("[data-q]"); if (q) { state.q = q.dataset.q; render(); return; }
   const o = t.closest("[data-ora]"); if (o) { state.ora = o.dataset.ora; render(); return; }
-  const g = t.closest("[data-gal]"); if (g) { const gal = $("gal"); if (gal) gal.scrollBy({ left: +g.dataset.gal * gal.clientWidth * 0.8, behavior: "smooth" }); return; }
+  const g = t.closest("[data-gal]"); if (g) { const gal = $(g.dataset.gid || "gal"); if (gal) gal.scrollBy({ left: +g.dataset.gal * gal.clientWidth * 0.8, behavior: "smooth" }); return; }
   const fv = t.closest("[data-fav]");
   if (fv) { const k = fv.dataset.fav; favs.has(k) ? favs.delete(k) : favs.add(k); saveFavs(); openMenu = -1; render(); if (ov.classList.contains("open")) openFilm(k); return; }
   if (inMenu && t.closest("a")) { setTimeout(() => { openMenu = -1; render(); }, 0); return; }
@@ -477,7 +512,7 @@ document.addEventListener("click", e => {
   if (t.closest("#close") || t === ov) closeFilm();
 });
 document.addEventListener("keydown", e => {
-  if (e.target && e.target.id === "gal" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); e.target.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth" }); return; }
+  if (e.target && e.target.classList && e.target.classList.contains("gal") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); e.target.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 220, behavior: "smooth" }); return; }
   if (e.key !== "Escape") return;
   if (openMenu !== -1) { const i = openMenu; openMenu = -1; render(); const b = document.querySelector(`[data-more="${i}"]`); if (b) b.focus(); return; }
   if (ov.classList.contains("open")) { closeFilm(); return; }
@@ -485,9 +520,10 @@ document.addEventListener("keydown", e => {
 });
 fSala.addEventListener("change", () => { state.sala = fSala.value; render(); });
 fGen.addEventListener("change", () => { state.gen = fGen.value; render(); });
-window.addEventListener("hashchange", () => { const v = location.hash === "#film" ? "film" : "cal"; if (v !== state.view) { state.view = v; render(); } });
+window.addEventListener("hashchange", () => { const v = location.hash === "#calendario" ? "cal" : "film"; if (v !== state.view) { state.view = v; render(); } });
 
-$("sub").textContent = "Lecco e dintorni · " + (D.weekLabel || "");
+const lastD = SHOWS.map(x => x.d).filter(Boolean).sort().pop();
+$("sub").textContent = "Lecco e dintorni" + (lastD && lastD >= TODAY ? " · programmi noti fino a " + parseD(lastD).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) : "");
 $("upd").textContent = [D.updated ? "Aggiornato " + D.updated + "." : "", D.note || "", "I preferiti restano salvati solo su questo dispositivo.", D.ratingsDate ? "Voti Letterboxd rilevati il " + D.ratingsDate + "." : "", "Locandine e immagini da TMDB. Questo sito usa le API di TMDB ma non è approvato né certificato da TMDB. Quando la locandina manca, la copertina è un'illustrazione ispirata al genere."].filter(Boolean).join(" ");
 $("none").innerHTML = (D.noneFound || []).map(x => `<strong>${esc(x.place)}:</strong> ${esc(x.text)}`).join(" ");
 if (!(D.noneFound || []).length) $("noneSec").hidden = true;

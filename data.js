@@ -1,9 +1,8 @@
 /* Dati della settimana: aggiornati ogni lunedì */
 window.CINEMA_DATA = {
- "weekLabel": "lunedì 30 novembre – domenica 6 dicembre 2026",
  "updated": "lunedì 30 novembre 2026",
  "ratingsDate": "30 novembre 2026",
- "note": "Il weekend (4–6 dicembre) per ora è stato pubblicato solo da Galbiate e Merate.",
+ "note": "I cinema di solito pubblicano gli orari una settimana alla volta: le date più lontane sono soprattutto rassegne (CineMinimo, Senti chi parla, cineforum).",
  "noneFound": [
   {
    "place": "Lecco",
@@ -17,37 +16,6 @@ window.CINEMA_DATA = {
    "place": "Altri comuni",
    "text": "San Zeno di Olgiate Molgora, Bellano, Lomagna. Per Erba, Mandello, Oggiono e la Valsassina non è stata trovata nessuna programmazione online."
   }
- ],
- "WEEK_START": "2026-11-30",
- "DAYS": [
-  [
-   "2026-11-30",
-   "Lunedì 30 novembre"
-  ],
-  [
-   "2026-12-01",
-   "Martedì 1 dicembre"
-  ],
-  [
-   "2026-12-02",
-   "Mercoledì 2 dicembre"
-  ],
-  [
-   "2026-12-03",
-   "Giovedì 3 dicembre"
-  ],
-  [
-   "2026-12-04",
-   "Venerdì 4 dicembre"
-  ],
-  [
-   "2026-12-05",
-   "Sabato 5 dicembre"
-  ],
-  [
-   "2026-12-06",
-   "Domenica 6 dicembre"
-  ]
  ],
  "RELEASES": {
   "2026-12-03": "Escono oggi in Italia: Succederà questa notte (Moretti), Spider-Man: Brand New Day, Butterfly Jam, Violent Night 2, Il Re dei Re; tornano in sala Shrek e Kiki. Non ancora in programma in zona."
@@ -381,6 +349,51 @@ window.CINEMA_DATA = {
    "poster": "/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
    "backdrop": "/yVBsmVBD5DKJRX1U5PVXlVL6L35.jpg",
    "tmdb": 1708090
+  },
+  "pugni": {
+   "t": "I pugni in tasca",
+   "g": "Drammatico",
+   "dur": 105,
+   "dir": "Marco Bellocchio",
+   "cast": "Lou Castel, Paola Pitagora",
+   "paese": "Italia 1965",
+   "ot": "I pugni in tasca",
+   "syn": "L'esordio folgorante di Marco Bellocchio: in una famiglia borghese che si sta sgretolando, un giovane pieno di rabbia decide di liberarsi dei suoi. Un film feroce sulla ribellione giovanile, che sconvolse il pubblico del 1965.",
+   "lb": 3.85,
+   "slug": "fists-in-the-pocket",
+   "fest": []
+  },
+  "hen": {
+   "t": "Hen – Storia di una gallina",
+   "g": "Drammatico",
+   "dur": 98,
+   "dir": "György Pálfi",
+   "cast": "",
+   "paese": "Ungheria/Germania/Grecia 2025",
+   "ot": "Hen",
+   "syn": "Una gallina diversa dalle altre scappa da un allevamento intensivo in cerca di un posto dove vivere. Una favola nera, raccontata dal suo punto di vista, sulla crudeltà e la stupidità degli esseri umani.",
+   "lb": 3.48,
+   "slug": "hen-2025",
+   "fest": [
+    {
+     "e": "Toronto 2025",
+     "t": "Menzione d'onore",
+     "win": true
+    }
+   ]
+  },
+  "beavers": {
+   "t": "Hundreds of Beavers",
+   "g": "Commedia",
+   "dur": 108,
+   "dir": "Mike Cheslik",
+   "cast": "Ryland Brickson Cole Tews",
+   "paese": "USA 2022",
+   "ot": "Hundreds of Beavers",
+   "syn": "Commedia quasi muta in bianco e nero: nel gelo dell'Ottocento un venditore di sidro diventa cacciatore e sfida un esercito di castori. Slapstick a raffica tra Charlie Chaplin, Willy il Coyote e i videogiochi anni '80, diventato un film di culto indipendente.",
+   "lb": 4.14,
+   "slug": "hundreds-of-beavers",
+   "fest": []
   }
  },
  "SHOWS": [
@@ -575,6 +588,33 @@ window.CINEMA_DATA = {
    "t": "21:00",
    "f": "fragole",
    "s": "me"
+  },
+  {
+   "d": "2026-12-08",
+   "t": "21:00",
+   "f": "pugni",
+   "s": "ti",
+   "tags": [
+    "cm"
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "21:00",
+   "f": "hen",
+   "s": "ti",
+   "tags": [
+    "cm"
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "t": "21:00",
+   "f": "beavers",
+   "s": "ti",
+   "tags": [
+    "cm"
+   ]
   }
  ]
 };

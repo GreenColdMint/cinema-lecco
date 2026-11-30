@@ -12,13 +12,10 @@ Pubblicato con GitHub Pages. Nessun server, nessun account necessario per chi lo
 
 ```js
 window.CINEMA_DATA = {
-  "weekLabel": "lunedì 30 novembre – domenica 6 dicembre 2026",
   "updated": "lunedì 30 novembre 2026",
   "ratingsDate": "30 novembre 2026",
   "note": "frase libera (es. sale che non hanno ancora pubblicato il weekend)",
   "noneFound": [{ "place": "Lecco", "text": "sale senza programmazione trovata" }],
-  "WEEK_START": "2026-11-30",
-  "DAYS": [["2026-11-30", "Lunedì 30 novembre"], ... 7 giorni],
   "RELEASES": { "2026-12-03": "Escono oggi in Italia: ..." },
   "SALE": {
     "aq": { "url": "sito ufficiale", "n": "Nuovo Aquilone", "town": "Lecco", "km": 0, "min": 5,
@@ -39,6 +36,7 @@ window.CINEMA_DATA = {
 ```
 
 Note:
+- Le date vanno da oggi fino a quanto è noto (anche settimane o mesi avanti, es. rassegne). La pagina nasconde da sola le date passate e calcola "Questa settimana", "Weekend", "Prossimi 30 giorni" rispetto al giorno in cui la si apre.
 - `d: null` = giorno non indicato dalla sala (va in "Giorno non indicato").
 - `tags`: `cf` cineforum, `rass` rassegna d'autore, `cm` CineMinimo, `spec` evento speciale, `vo` lingua originale, `kid` per bambini, `last` ultimi giorni, `chk` da verificare.
 - Il badge "Novità" si calcola da solo da `uscita` (uscito da meno di 14 giorni).
